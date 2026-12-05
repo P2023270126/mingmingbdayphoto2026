@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>明明生日會</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#deedf1;color:#192f3c;font:16px system-ui,sans-serif}main{max-width:1120px;margin:auto;padding:clamp(16px,4vw,48px)}header{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap}h1{font: bold clamp(32px,6vw,72px)/.95 Georgia,serif;letter-spacing:-.045em;margin:8px 0 20px}small{font-weight:750;letter-spacing:.13em}button,.pick{cursor:pointer;border:0;border-radius:100px;background:#faf3de;color:inherit;padding:10px 17px;font:inherit;font-weight:700}button:focus-visible,.pick:focus-within{outline:3px solid #245b86;outline-offset:3px}.primary{background:#ed9c32}.controls{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0;align-items:center}.pick input{position:absolute;width:1px;height:1px;opacity:0}.stage{height:clamp(340px,55vw,545px);overflow:hidden;position:relative;border:8px solid #fff5dd;border-radius:24px;background:linear-gradient(#d6ebee,#e9f3e4);box-shadow:0 10px 24px #31485530}.world{position:absolute;left:50%;top:62%;transform-origin:0 0}.ground{position:absolute;left:-850px;top:-250px;width:var(--length);height:540px;background:radial-gradient(#9c7a4330 1px,transparent 2px) 0 0/9px 9px,#e9d79e;transform:skewX(-18deg);box-shadow:0 12px #b99c61}.road{position:absolute;left:-850px;top:-31px;width:var(--length);height:67px;background:linear-gradient(#fff4ce,#fff4ce) center/100% 4px no-repeat,#a99877;border-block:4px solid #c8b88b}.road:after{content:'';position:absolute;inset:29px 0;background:repeating-linear-gradient(90deg,#fff4ce 0 30px,#a99877 30px 58px);height:4px}.truck{position:absolute;width:150px;height:115px;top:-91px;z-index:3;transform-origin:bottom center}.truck svg{width:100%;height:100%;overflow:visible}.card{position:absolute;z-index:2;transform-origin:50% 100%;padding:7px 7px 14px;border-radius:3px;background:#fff7e1;box-shadow:3px 4px #c69453,10px 11px 15px #594d434a;will-change:transform}.card img{display:block;width:auto;height:auto;max-width:190px;max-height:166px}.card.near{z-index:4}.cone,.cake{position:absolute;font-size:45px;transform:translate(-50%,-100%);filter:drop-shadow(4px 6px 2px #644e4340)}.cake{font-size:105px;top:-14px}.caption{position:absolute;left:10px;right:10px;bottom:12px;text-align:center;z-index:5;pointer-events:none}.caption span{background:#fff6df;padding:8px 16px;border-radius:999px;display:inline-block;font-weight:700}.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(114px,1fr));gap:10px;margin-top:18px}.gallery button{border-radius:8px;padding:6px}.gallery img{display:block;width:100%;height:125px;object-fit:contain}dialog{max-width:94vw;border:0;border-radius:16px;background:#fff6df;text-align:center;padding:12px;color:inherit}dialog::backdrop{background:#13212bd9}dialog img{display:block;max-width:85vw;max-height:75vh;object-fit:contain;margin:0 auto 10px}progress{accent-color:#ce7627;width:100%;height:9px}
+
+body{background:#d7ebfb}
+.stage{background:linear-gradient(#d7ecff,#eaf6ff);border-color:#f3f9ff}
+.ground{background:radial-gradient(#4b83b12b 1px,transparent 2px) 0 0/9px 9px,#c7e4fa;box-shadow:0 9px #9cc6e7}
+.roadway{position:absolute;left:-850px;top:-150px;overflow:visible;pointer-events:none}
+.driver{transform-box:fill-box;transform-origin:50% 90%}
+.moving .driver{animation:look 1.65s ease-in-out infinite alternate}
+@keyframes look{from{transform:translateX(-2px) rotate(-10deg)}to{transform:translateX(2px) rotate(10deg)}}
+@media(prefers-reduced-motion:reduce){.moving .driver{animation:none}}
+.cake{width:145px;height:123px}
+.cake svg{display:block;width:100%;height:100%}
+
+.truck{z-index:6;top:0;left:0;transform-origin:50% 89%;pointer-events:none}
+.truck svg{transform-origin:50% 89%}
+
+main{max-width:none;padding:clamp(8px,1.4vw,20px)}
+header h1{font:750 clamp(13px,2vw,19px)/1.3 system-ui,sans-serif;letter-spacing:.045em;margin:0 0 8px}
+.stage{height:max(410px,calc(100svh - 112px));border-width:4px;border-radius:16px}
+.world{top:53%}
+.card img{max-width:clamp(200px,34vw,315px);max-height:clamp(215px,35vh,330px)}
+.controls{margin:6px 0}
+@media(max-width:520px){.stage{height:max(420px,calc(100svh - 150px))}}
+
+#confetti{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:7}
+#confetti i{position:absolute;top:-15px;width:9px;height:14px;background:var(--color);
+animation:confetti-fall var(--duration) var(--delay) ease-in forwards}
+.caption{z-index:8}
+@keyframes confetti-fall{
+  0%{transform:translate3d(0,0,0) rotate(0);opacity:1}
+  80%{opacity:1}
+  100%{transform:translate3d(var(--drift),var(--drop),0) rotate(var(--spin));opacity:0}
+}
+@media(prefers-reduced-motion:reduce){
+  #confetti i{animation:none;top:var(--rest);transform:rotate(var(--spin));opacity:.8}
+}
+</style>
+<main>
+<header><h1><time datetime="2026-12-05">5th Dec 2026</time> - Ming Ming 生日會</h1></header>
+<div class="stage"><div id="world" class="world"><div class="ground"></div><svg id="roadway" class="roadway" height="300" aria-hidden="true"><g id="roadLines"></g></svg><div id="props"></div><div id="cards"></div><div class="cake" id="cake" role="img" aria-label="五支蠟燭嘅生日蛋糕"><svg viewBox="0 0 140 123"><ellipse cx="70" cy="111" rx="66" ry="8" fill="#739cc3"/><path d="M13 76h114v29q-57 18-114 0z" fill="#efab70"/><path d="M13 92q57 14 114 0v6q-57 16-114 0z" fill="#fff0ce"/><ellipse cx="70" cy="76" rx="57" ry="16" fill="#f389a1"/><path d="M24 76V54h92v22q-46 20-92 0" fill="#f5b6c6"/><ellipse cx="70" cy="54" rx="46" ry="13" fill="#fff1cf"/><g transform="translate(32 0)"><rect x="-3" y="26" width="6" height="30" rx="2" fill="#609ede"/><path d="M0 25C-8 22-2 13 0 9C8 18 6 23 0 25Z" fill="#f5a023"/></g><g transform="translate(51 0)"><rect x="-3" y="26" width="6" height="30" rx="2" fill="#ec768e"/><path d="M0 25C-8 22-2 13 0 9C8 18 6 23 0 25Z" fill="#f5a023"/></g><g transform="translate(70 0)"><rect x="-3" y="26" width="6" height="30" rx="2" fill="#75b999"/><path d="M0 25C-8 22-2 13 0 9C8 18 6 23 0 25Z" fill="#f5a023"/></g><g transform="translate(89 0)"><rect x="-3" y="26" width="6" height="30" rx="2" fill="#ab82c9"/><path d="M0 25C-8 22-2 13 0 9C8 18 6 23 0 25Z" fill="#f5a023"/></g><g transform="translate(108 0)"><rect x="-3" y="26" width="6" height="30" rx="2" fill="#ed9f48"/><path d="M0 25C-8 22-2 13 0 9C8 18 6 23 0 25Z" fill="#f5a023"/></g></svg></div><div id="truck" class="truck" aria-hidden="true">
+<svg id="truckArt" viewBox="0 0 160 112"><ellipse cx="80" cy="99" rx="77" ry="10" fill="#504436" opacity=".24"/><path d="M11 66h138v22H11z" fill="#975326"/><path d="M108 40h25l18 23v21h-47z" fill="#ffc350" stroke="#fff3ce" stroke-width="3"/><path d="M116 46h14l13 17h-27z" fill="#80b6c3"/><g class="driver">
+<ellipse cx="124" cy="35" rx="15" ry="16" fill="#fff1d4"/>
+<ellipse cx="124" cy="35" rx="12" ry="13" fill="#efb184"/>
+<path d="M112 34q-1-13 10-14 15-2 15 13l-5-3-2-5q-7 7-18 9z" fill="#302923"/>
+<circle cx="120" cy="35" r="1.15" fill="#382a25"/><circle cx="129" cy="35" r="1.15" fill="#382a25"/>
+<path d="M121 41q4 5 8-1" fill="none" stroke="#9f4a39" stroke-width="1.4"/>
+<clipPath id="driverCrop"><ellipse cx="124" cy="33" rx="18" ry="19"/></clipPath>
+<image id="driverPhoto" href="Ming%20Head.webp" x="99" y="8" width="50" height="50" clip-path="url(#driverCrop)" />
+</g><g aria-hidden="true" stroke="#fff3ce" stroke-width="1.4" stroke-linejoin="round">
+<g transform="rotate(-13 35 28)">
+<path d="M22 14h24l-2 5 2 21H22l2-21z" fill="#d95040"/>
+<path d="M25 17h18m-17 19h16" stroke="#ffb280"/>
+<ellipse cx="34" cy="27" rx="8" ry="6" fill="#ffd46b"/>
+<path d="M30 26q5-5 8 0-2 5-7 3z" fill="#ecaa36"/>
+</g>
+<g transform="rotate(10 63 26)">
+<path d="M53 11h20l-2 5 2 24H52l3-24z" fill="#6d9e6b"/>
+<path d="M55 15h16m-16 20h16" stroke="#b8d995"/>
+<circle cx="63" cy="25" r="5" fill="#ffe59b"/>
+<path d="M60 26l2-3m1 5 2-3" stroke="#c7843b"/>
+</g>
+<circle cx="88" cy="28" r="12" fill="#cb8a4c"/>
+<circle cx="83" cy="25" r="1.6" fill="#73462f" stroke="none"/>
+<circle cx="90" cy="22" r="1.6" fill="#73462f" stroke="none"/>
+<circle cx="92" cy="31" r="1.6" fill="#73462f" stroke="none"/>
+<circle cx="85" cy="33" r="1.6" fill="#73462f" stroke="none"/>
+<path d="M38 30l8 2q5-3 10 1l7-2-2 8-7-2q-6 3-9-1l-8 2z" fill="#a273c5"/>
+</g><path d="M12 37h94L93 70H23z" fill="#ee952c" stroke="#fff3ce" stroke-width="4"/><path d="M27 47h63M34 56h50" stroke="#c87328" stroke-width="3"/><circle cx="40" cy="88" r="15" fill="#35424a"/><circle cx="125" cy="88" r="15" fill="#35424a"/><g class="wheel" data-center="40"><circle cx="40" cy="88" r="10.5" fill="none" stroke="#66747a" stroke-width="2"/><path d="M40 78v20m-10-10h20" stroke="#d4c5aa" stroke-width="2.6" stroke-linecap="round"/><circle cx="40" cy="88" r="3.5" fill="#bdad95"/></g><g class="wheel" data-center="125"><circle cx="125" cy="88" r="10.5" fill="none" stroke="#66747a" stroke-width="2"/><path d="M125 78v20m-10-10h20" stroke="#d4c5aa" stroke-width="2.6" stroke-linecap="round"/><circle cx="125" cy="88" r="3.5" fill="#bdad95"/></g></svg></div></div><div id="confetti" aria-hidden="true"></div><div class="caption"><span id="status" aria-live="polite">撳「出發」開始回憶旅程</span></div></div>
+<progress id="progress" max="1" value="0" aria-label="旅程進度"></progress>
+<div class="controls"><button id="play" class="primary">出發</button><button id="replay">重播</button><button id="music" aria-pressed="true">音樂：開</button><button id="browse" aria-expanded="false">點擊觀看所有相片</button></div>
+<section id="gallery" aria-label="全部相片" hidden></section>
+<audio id="partyMusic" loop preload="none">
+<source src="Celebration(1).mp4" type="audio/mp4">
+<source src="Celebration.mp4" type="audio/mp4">
+</audio>
+<dialog id="viewer"><img id="large" alt=""><form method="dialog"><button>關閉相片</button></form></dialog>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const step = 290;
+const speed = .083;
+const wheels = Array.from(document.querySelectorAll('.wheel'));
+const roadY = distance => 66 * Math.sin(distance / 208) + 24 * Math.sin(distance / 96);
+function drawRoad() {
+  const width = finish + 1700;
+  $('roadway').setAttribute('width', width);
+  const points = [];
+  for (let x = -850; x <= finish + 850; x += 8) {
+    points.push((x + 850) + ',' + (150 + roadY(x)).toFixed(2));
+  }
+  $('roadLines').replaceChildren();
+  for (const [color, size, dash] of [['#9bb9cc', 75], ['#69777d', 65], ['#fff1c2', 3, '25 23']]) {
+    const line = document.createElementNS('http://www.w3.org/2000/svg', 'polyline');
+    line.setAttribute('points', points.join(' '));
+    line.setAttribute('stroke', color);
+    line.setAttribute('stroke-width', size);
+    line.setAttribute('stroke-linejoin', 'round');
+    line.setAttribute('fill', 'none');
+    if (dash) line.setAttribute('stroke-dasharray', dash);
+    $('roadLines').append(line);
+  }
+}
+const bundledPhotos = Array.from({length: 22}, (_, index) => {
+  const number = String(index + 1).padStart(2, '0');
+  return index === 4 ? ['05(1).webp', '05.webp', '05.jpeg'] : [number + '.webp', number + '.jpeg'];
+});
+let frames = [], position = 0, previous = 0, playing = false;
+let finish = step;
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let musicEnabled = true;
+let celebrationId;
+
+function syncMusic() {
+  const audio = $('partyMusic');
+  if (!musicEnabled || !playing) {
+    audio.pause();
+  } else if (audio.paused) {
+    audio.play().catch(() => {});
+  }
+}
+
+function clearConfetti() {
+  clearTimeout(celebrationId);
+  $('confetti').replaceChildren();
+}
+
+function celebrate() {
+  clearConfetti();
+  const colors = ['#f09b36', '#ec6689', '#45a8d4', '#6dbb84', '#ae74d5', '#f9cb50'];
+  for (let i = 0; i < (reduced ? 22 : 85); i++) {
+    const piece = document.createElement('i');
+    piece.style.left = Math.random() * 100 + '%';
+    piece.style.setProperty('--color', colors[i % colors.length]);
+    piece.style.setProperty('--duration', 2.2 + Math.random() * 2 + 's');
+    piece.style.setProperty('--delay', Math.random() * 1.2 + 's');
+    piece.style.setProperty('--drift', Math.random() * 160 - 80 + 'px');
+    piece.style.setProperty('--drop', $('confetti').clientHeight + 35 + 'px');
+    piece.style.setProperty('--spin', Math.random() * 1080 - 540 + 'deg');
+    piece.style.setProperty('--rest', Math.random() * 79 + '%');
+    $('confetti').append(piece);
+  }
+  celebrationId = setTimeout(clearConfetti, 5500);
+}
+function showPhoto(src, index) {
+  playing = false;
+  updateButton();
+  $('large').src = src;
+  $('large').alt = '生日派對相片 ' + (index + 1);
+  $('viewer').showModal();
+}
+function photoButton(src, index) {
+  const button = document.createElement('button');
+  const image = new Image();
+  const candidates = Array.isArray(src) ? src : [src];
+  let candidate = 0;
+  image.onerror = () => {
+    candidate++;
+    if (candidate < candidates.length) image.src = candidates[candidate];
+  };
+  image.src = candidates[0];
+  image.alt = '生日派對相片 ' + (index + 1);
+  button.append(image);
+  button.onclick = () => showPhoto(image.currentSrc || image.src, index);
+  return button;
+}
+function loadPhotos(sources) {
+  clearConfetti();
+  $('cards').replaceChildren();
+  $('gallery').replaceChildren();
+  $('props').replaceChildren();
+  finish = (sources.length + .65) * step;
+  $('world').style.setProperty('--length', (finish + 1700) + 'px');
+  $('cake').style.left = finish + 'px';
+  $('cake').style.top = (roadY(finish) - 55) + 'px';
+  drawRoad();
+  frames = sources.map((src, index) => {
+    const marker = (index + 1) * step;
+    const card = photoButton(src, index);
+    card.className = index % 2 ? 'card near' : 'card';
+    card.style.left = marker + 'px';
+    card.style.bottom = ((index % 2 ? -149 : 53) - roadY(marker)) + 'px';
+    $('cards').append(card);
+    $('gallery').append(photoButton(src, index));
+    const cone = document.createElement('span');
+    cone.className = 'cone';
+    cone.setAttribute('aria-hidden', 'true');
+    cone.style.left = marker - 112 + 'px';
+    cone.style.top = (roadY(marker - 112) + (index % 2 ? -58 : 114)) + 'px';
+    cone.textContent = index % 2 ? '🎈' : '🚧';
+    $('props').append(cone);
+    return {card, marker};
+  });
+  playing = false;
+  position = 0;
+  updateButton();
+  render();
+}
+function updateButton() {
+  syncMusic();
+  $('truck').classList.toggle('moving', playing);
+  $('play').disabled = !frames.length;
+  $('replay').disabled = !frames.length;
+  $('browse').disabled = !frames.length;
+  $('play').textContent = playing ? '暫停' : position > 0 && position < finish ? '繼續' : '出發';
+}
+function render() {
+  const stageWidth = $('world').parentElement.clientWidth;
+  const scale = stageWidth < 520 ? .77 : 1;
+  const truckScale = stageWidth < 520 ? 1.27 : 1.38;
+  const journey = position / finish;
+  const screenTravel = Math.max(0, Math.min(stageWidth * .58, stageWidth - (174 * scale * truckScale + 18), 500)) / scale;
+  const cameraX = -position + (journey - .5) * screenTravel;
+  const routeY = roadY(position);
+  const cameraY = -routeY * .78;
+  $('world').style.transform = `scale(${scale}) translate(${cameraX}px, ${cameraY}px)`;
+
+  const truck = $('truck');
+  truck.style.left = `${position - 75}px`;
+  truck.style.top = `${routeY - 102}px`;
+  const roadAngle = Math.atan2(roadY(position + 3) - roadY(position - 3), 6);
+  truck.style.transform = `rotate(${roadAngle}rad) scale(${truckScale})`;
+  const unfolded = reduced ? 1 : .48 + .52 * Math.min(1, position / 89);
+  $('truckArt').style.transform = `scaleY(${unfolded})`;
+  const wheelAngle = (position / 15 * 180 / Math.PI) % 360;
+  for (const wheel of wheels) {
+    wheel.setAttribute('transform', `rotate(${wheelAngle} ${wheel.dataset.center} 88)`);
+  }
+  let count = 0;
+  for (const {card, marker} of frames) {
+    const tailDistance = 72 * truckScale;
+    const advance = position - tailDistance - marker;
+    const fraction = Math.min(1, Math.max(0, advance / 74));
+    const spring = 1 - Math.pow(1 - fraction, 3) * Math.cos(fraction * Math.PI * 1.55);
+    const angle = reduced ? (advance >= 0 ? 0 : 82) : 82 * (1 - spring);
+    card.style.transform = 'translateX(-50%) perspective(490px) rotateX(' + angle + 'deg)';
+    card.disabled = advance < 0;
+    if (advance >= 0) count++;
+  }
+  $('progress').value = position / finish;
+  $('status').textContent = position >= finish ? '多謝大家參加Ming Ming 生日會~' :
+    frames.length ? count + ' / ' + frames.length + ' 張相片' : '撳「出發」開始回憶旅程';
+}
+function tick(now) {
+  if (playing) {
+    position = Math.min(finish, position + Math.min(now - previous, 48) * speed);
+    render();
+    if (position === finish) {
+      playing = false;
+      updateButton();
+      celebrate();
+    }
+  }
+  previous = now;
+  requestAnimationFrame(tick);
+}
+$('play').onclick = () => {
+  if (position === finish) position = 0;
+  if (position === 0) {
+    clearConfetti();
+    $('partyMusic').currentTime = 0;
+  }
+  playing = !playing;
+  previous = performance.now();
+  updateButton();
+  render();
+};
+$('replay').onclick = () => { position = 0; playing = false; syncMusic(); $('play').click(); };
+$('music').onclick = () => {
+  musicEnabled = !musicEnabled;
+  $('music').textContent = musicEnabled ? '音樂：開' : '音樂：關';
+  $('music').setAttribute('aria-pressed', String(musicEnabled));
+  syncMusic();
+};
+$('browse').onclick = () => {
+  const gallery = $('gallery');
+  gallery.hidden = !gallery.hidden;
+  gallery.classList.toggle('gallery', !gallery.hidden);
+  $('browse').setAttribute('aria-expanded', String(!gallery.hidden));
+  if (!gallery.hidden) {
+    playing = false;
+    updateButton();
+    gallery.scrollIntoView({block: 'nearest'});
+  }
+};
+addEventListener('resize', render);
+loadPhotos(bundledPhotos);
+requestAnimationFrame(tick);
+</script>
+</html>
