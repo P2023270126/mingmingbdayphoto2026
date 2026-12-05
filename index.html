@@ -51,7 +51,7 @@ animation:confetti-fall var(--duration) var(--delay) ease-in forwards}
 <circle cx="120" cy="35" r="1.15" fill="#382a25"/><circle cx="129" cy="35" r="1.15" fill="#382a25"/>
 <path d="M121 41q4 5 8-1" fill="none" stroke="#9f4a39" stroke-width="1.4"/>
 <clipPath id="driverCrop"><ellipse cx="124" cy="33" rx="18" ry="19"/></clipPath>
-<image id="driverPhoto" href="Ming%20Head.webp" x="99" y="8" width="50" height="50" clip-path="url(#driverCrop)" />
+<image id="driverPhoto" href="./Ming%20Head.png" x="99" y="8" width="50" height="50" clip-path="url(#driverCrop)" />
 </g><g aria-hidden="true" stroke="#fff3ce" stroke-width="1.4" stroke-linejoin="round">
 <g transform="rotate(-13 35 28)">
 <path d="M22 14h24l-2 5 2 21H22l2-21z" fill="#d95040"/>
@@ -76,7 +76,7 @@ animation:confetti-fall var(--duration) var(--delay) ease-in forwards}
 <div class="controls"><button id="play" class="primary">出發</button><button id="replay">重播</button><button id="music" aria-pressed="true">音樂：開</button><button id="browse" aria-expanded="false">點擊觀看所有相片</button></div>
 <section id="gallery" aria-label="全部相片" hidden></section>
 <audio id="partyMusic" loop preload="none">
-<source src="Celebration(1).mp4" type="audio/mp4">
+
 <source src="Celebration.mp4" type="audio/mp4">
 </audio>
 <dialog id="viewer"><img id="large" alt=""><form method="dialog"><button>關閉相片</button></form></dialog>
@@ -108,7 +108,7 @@ function drawRoad() {
 }
 const bundledPhotos = Array.from({length: 22}, (_, index) => {
   const number = String(index + 1).padStart(2, '0');
-  return index === 4 ? ['05(1).webp', '05.webp', '05.jpeg'] : [number + '.webp', number + '.jpeg'];
+  return index === 4 ? ['05.jpeg', '05(1).webp', '05.webp'] : [number + '.jpeg', number + '.webp'];
 });
 let frames = [], position = 0, previous = 0, playing = false;
 let finish = step;
